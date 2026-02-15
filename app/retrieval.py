@@ -18,7 +18,7 @@ def ask_question(question: str):
         embedding=embeddings
     )
 
-    retriever = vectorstore.as_retriever(search_kwargs={"k": 40})
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 100})
 
     docs = retriever.invoke(question)
 

@@ -1,12 +1,13 @@
+# app/api.py
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from app.retrieval import ask_question
+from app.agent import ask_book_agent  # Use the agent instead of raw RAG
 
 app = FastAPI()
 
-# Static files for CSS/JS
+# Serve static CSS/JS
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 templates = Jinja2Templates(directory="app/templates")
@@ -19,7 +20,7 @@ def home(request: Request):
 
 @app.post("/ask", response_class=HTMLResponse)
 def ask(request: Request, question: str = Form(...)):
-    answer = ask_question(question)
+    answer = ask_book_agent(question)
     return templates.TemplateResponse(
         "index.html", {"request": request, "answer": answer, "question": question}
     )
